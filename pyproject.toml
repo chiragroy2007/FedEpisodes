@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedepisodes"
+version = "0.2.0"
+description = "Simulation and benchmarking harness for federated, continual, few-shot learning of embedding models."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "FedEpisodes contributors" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21",
+    "torch>=1.13",
+    "pyyaml>=6.0",
+]
+keywords = [
+    "federated-learning",
+    "few-shot-learning",
+    "continual-learning",
+    "metric-learning",
+    "self-supervised-learning",
+    "benchmark",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+pml = ["pytorch-metric-learning>=1.7"]
+ssl = ["lightly>=1.4"]
+cifar = ["torchvision>=0.14"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+fedepisodes = "fedepisodes.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fedepisodes*"]
+
+[tool.setuptools.package-data]
+fedepisodes = ["py.typed"]

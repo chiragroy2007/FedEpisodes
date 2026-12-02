@@ -1,0 +1,56 @@
+# FedEpisodes example benchmark config.
+# Regenerate the run with:
+#   fedepisodes run --config examples/config_small.yaml --output-dir results/
+#
+# A small matrix entry: 20 clients, Dirichlet(0.1) label skew, 10%
+# participation, FedAvg, supervised contrastive local objective.
+#
+# This config executes end-to-end by construction: task streams adapt to
+# each client's class budget (each task holds >= n_way classes when the
+# client has that many), episode width adapts per task, and client-task
+# evaluations that cannot form >=2-way episodes are skipped and counted
+# in `skipped_evals` instead of aborting the run.
+#
+# Swap `strategy`, `partition`, `dirichlet_alpha`, `ssl`, and
+# `personalize_steps` to sweep the full benchmark matrix described in the
+# README. Plug-in objectives: `loss: pml:TripletMarginLoss` (with optional
+# `miner: pml:MultiSimilarityMiner`, requires the [pml] extra) or
+# `loss: lightly:NTXentLoss` (requires the [ssl] extra).
+
+dataset: synthetic
+synthetic_n_classes: 64
+synthetic_per_class: 60
+synthetic_image_size: 32
+
+n_clients: 20
+partition: dirichlet
+dirichlet_alpha: 0.1
+
+n_tasks: 4
+n_rounds: 20
+strategy: fedavg
+participation_fraction: 0.1
+prox_mu: 0.01
+reptile_beta: 0.1
+
+local_epochs: 1
+batch_size: 32
+lr: 0.01
+loss: contrastive
+loss_kwargs: {}
+miner: null
+miner_kwargs: {}
+ssl: false
+
+embed_dim: 64
+
+n_way: 5
+k_shot: 2
+q_query: 4
+eval_episodes: 10
+personalize_steps: 0
+personalize_lr: 0.01
+
+seed: 0
+device: cpu
+output_dir: fedepisodes_results
